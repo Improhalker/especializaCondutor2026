@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { INDEXABLE_PAGES, SITE_ORIGIN } from "../src/services/publicPages.js";
+import { CNH_KIT_PATH, INDEXABLE_PAGES, SITE_ORIGIN } from "../src/services/publicPages.js";
 import { pageMetadata, robotsDirective } from "../src/services/seo.js";
 
 const COURSES_URL = "https://api.especializacondutor.com.br/api/courses/";
@@ -86,6 +86,7 @@ export async function pageResponse(request, {
   let post = null;
   let posts = null;
 
+  if (path === CNH_KIT_PATH) page = "cnh-kit";
   if (!page && /^\/admin(?:\/|$)/.test(path)) page = "admin";
   if (!page && /^\/cursos\/[^/]+$/.test(path)) {
     try {

@@ -38,7 +38,7 @@ watch(
 </script>
 
 <template>
-  <RouterView v-if="isAdmin" />
+  <RouterView v-if="isAdmin || route.meta.standalone" />
   <div v-else class="public-site">
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
     <div id="public-scroll" class="public-scroll">

@@ -32,6 +32,17 @@ for (const [page, path] of Object.entries(INDEXABLE_PAGES)) {
   });
 }
 
+test("landing do kit tem resposta direta e SEO próprio com indexação desativada", async () => {
+  const response = await pageResponse(requestFor("/api/page?page_path=/kit-prova-teorica"), {
+    template, environment, fetcher: forbiddenFetch,
+  });
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow");
+  assert.match(html, /<title>Kit Aprovação Prova Teórica da CNH \| Especializa Condutor<\/title>/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+});
+
 for (const [slug, name] of [
   ["mopp", "MOPP — Transporte de Produtos Perigosos"],
   ["transporte-de-carga-indivisivel", "Transporte de Carga Indivisível"],

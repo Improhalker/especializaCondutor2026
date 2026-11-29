@@ -188,5 +188,40 @@
     "id": 38,
     "date": "2026-11-26",
     "content": "Blog: seção com os artigos mais recentes na Home e em Quem somos (oculta quando não há artigos); Quem somos ganhou a seção branca \"Como funciona\" após o CTA azul; artigo passou a ter layout 75/25 com artigos relacionados, depoimentos e compartilhamento (WhatsApp, Facebook, LinkedIn, X e copiar link) na lateral."
+  },
+  {
+    "id": 39,
+    "date": "2026-11-29",
+    "content": "Criada a landing do Kit Aprovação Prova Teórica com demonstração interativa, perguntas frequentes e suporte para vídeo e checkout da Kiwify."
+  },
+  {
+    "id": 40,
+    "date": "2026-11-29",
+    "content": "Atualizada a oferta do Kit Aprovação Teórica para cinco PDFs, 105 questões comentadas e três páginas de estudo."
+  },
+  {
+    "id": 41,
+    "date": "2026-11-29",
+    "content": "Landing do Kit Aprovação Teórica: player de vídeo em 16:9, botão de compra logo abaixo do vídeo quando o checkout estiver configurado e apresentação dos cinco PDFs com capa e descrição."
+  },
+  {
+    "id": 42,
+    "date": "2026-11-29",
+    "content": "Integrada a VSL do kit, com depoimentos publicados da escola, botões de compra em pré-lançamento e efeitos visuais acessíveis."
+  },
+  {
+    "id": 43,
+    "date": "2026-11-29",
+    "content": "A landing abre com a apresentação em vídeo, com capa e controles próprios, seguida pelo título e pela oferta."
+  },
+  {
+    "id": 44,
+    "date": "2026-11-29",
+    "content": "Adicionados avisos laterais de compra simulada na prévia local do kit, com opção de dispensar."
+  },
+  {
+    "id": 45,
+    "date": "2026-11-29",
+    "content": "A landing exibe destaques do kit nos avisos públicos e identifica a demonstração na prévia local."
   }
 ]

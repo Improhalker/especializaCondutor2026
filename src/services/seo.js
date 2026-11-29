@@ -3,6 +3,7 @@ import { INDEXABLE_PAGES, SITE_ORIGIN } from "./publicPages.js";
 const brand = "Especializa Condutor";
 const descriptions = {
   home: "Conheça os cursos do Especializa Condutor e fale com nossa equipe para esclarecer dúvidas e consultar condições.",
+  "cnh-kit": "Estude para a prova teórica da CNH com 105 questões, gabarito comentado, guia de placas e um plano de estudo de 7 dias.",
   courses:
     "Explore o catálogo de cursos do Especializa Condutor. Consulte informações, modalidades e requisitos de cada curso.",
   about:
@@ -42,6 +43,7 @@ export function publicOrigin(value) {
 export function pageMetadata(page, course = null, origin = null) {
   const names = {
     home: "Cursos para motoristas",
+    "cnh-kit": "Kit Aprovação Prova Teórica da CNH",
     courses: "Cursos",
     blog: "Blog",
     about: "Quem somos",

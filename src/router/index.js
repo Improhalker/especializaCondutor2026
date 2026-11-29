@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import NotFoundView from "../views/NotFoundView.vue";
 import { setPageSeo } from "../services/seo";
-import { INDEXABLE_PAGES } from "../services/publicPages";
+import { CNH_KIT_PATH, INDEXABLE_PAGES } from "../services/publicPages";
 import HomeView from "../views/HomeView.vue";
 import CoursesView from "../views/CoursesView.vue";
 import CourseView from "../views/CourseView.vue";
@@ -32,10 +32,21 @@ import { adminSession } from "../services/adminSession";
 
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to, from, savedPosition) => {
+    if (to.name === "cnh-kit") {
+      return savedPosition || (to.hash ? { el: to.hash, top: 24 } : { top: 0 });
+    }
+    return { top: 0 };
+  },
   routes: [
     { path: "/:pathMatch(.*)*", name: "not-found", component: NotFoundView },
     { path: INDEXABLE_PAGES.home, name: "home", component: HomeView },
+    {
+      path: CNH_KIT_PATH,
+      name: "cnh-kit",
+      component: () => import("../views/CnhKitView.vue"),
+      meta: { standalone: true },
+    },
     { path: INDEXABLE_PAGES.courses, name: "courses", component: CoursesView },
     { path: INDEXABLE_PAGES.about, name: "about", component: AboutView },
     { path: INDEXABLE_PAGES.privacy, name: "privacy", component: PrivacyView },
