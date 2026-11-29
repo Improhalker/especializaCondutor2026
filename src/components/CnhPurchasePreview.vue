@@ -1,19 +1,12 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
 import { ShoppingBag, X } from "lucide-vue-next";
+import { cnhKitOffer } from "../config/cnhKit";
 
-const names = ["Ana", "Bruno", "Camila", "Daniel", "Fernanda", "Gabriel", "Juliana", "Lucas", "Marina", "Rafael"];
-const kitHighlights = [
-  "Pratique com 105 questões e confira as explicações no gabarito.",
-  "Use o plano de sete dias para organizar a revisão até a prova.",
-  "Revise a sinalização com um guia de 14 referências.",
-  "Estude com cinco PDFs que você pode abrir no celular ou imprimir.",
-];
-const localPreview = import.meta.env.DEV || ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-const messages = localPreview
-  ? names.map((name) => `${name} comprou o Kit Aprovação Teórica.`)
-  : kitHighlights;
-const title = localPreview ? "Prévia do aviso" : "Kit Aprovação Teórica";
+const buyerMessages = [...new Set(cnhKitOffer.buyerFirstNames)]
+  .map((name) => `${name} comprou o kit.`);
+const messages = buyerMessages.length ? buyerMessages : ["O kit já teve venda confirmada."];
+const title = "Kit Aprovação Teórica";
 const notice = ref("");
 let lastNotice = "";
 let nextNotice;
@@ -21,7 +14,9 @@ let hideNotice;
 
 function showNotice() {
   if (!document.hidden && !document.fullscreenElement) {
-    const candidates = messages.filter((message) => message !== lastNotice);
+    const candidates = messages.length === 1
+      ? messages
+      : messages.filter((message) => message !== lastNotice);
     lastNotice = candidates[Math.floor(Math.random() * candidates.length)];
     notice.value = lastNotice;
     hideNotice = window.setTimeout(() => { notice.value = ""; }, 6000);
