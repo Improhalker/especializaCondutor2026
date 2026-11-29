@@ -11,6 +11,11 @@ import "./styles/public.css";
 import "./styles/hero.css";
 import "./styles/motion.css";
 import "./styles/blog.css";
-createApp(App).directive("reveal", reveal).use(router).mount("#app");
-const stopAnalytics = startSiteAnalytics(router);
-if (import.meta.hot) import.meta.hot.dispose(stopAnalytics);
+const app = createApp(App).directive("reveal", reveal).use(router);
+
+// Resolve the initial route and its layout before rendering the app.
+router.isReady().then(() => {
+  app.mount("#app");
+  const stopAnalytics = startSiteAnalytics(router);
+  if (import.meta.hot) import.meta.hot.dispose(stopAnalytics);
+});
