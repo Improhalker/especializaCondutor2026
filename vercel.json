@@ -46,6 +46,15 @@
           "value": "attachment; filename=\"Simulado-02.pdf\""
         }
       ]
+    },
+    {
+      "source": "/kit-estudo-30b5bce5a8c54e55/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
