@@ -40,7 +40,7 @@
   filter: brightness(0) invert(1);
 }
 
-.cnh-hero { padding-block: clamp(8px, 2vw, 24px) 54px; text-align: center; }
+.cnh-hero { padding-block: clamp(96px, 20svh, 224px) 54px; text-align: center; }
 
 .cnh-hero h1 {
   margin: 0 auto 17px;
@@ -216,7 +216,7 @@
 
 @media (max-width: 650px) {
   .cnh-wrap { width: min(100% - 32px, 510px); }
-  .cnh-hero { padding-bottom: 38px; }
+  .cnh-hero { padding-block: clamp(20px, 5svh, 42px) 38px; }
   .cnh-section { padding-bottom: 35px; }
   .cnh-preview, .cnh-pdfs { grid-template-columns: 1fr; }
   .cnh-pdfs li { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 11px; }
