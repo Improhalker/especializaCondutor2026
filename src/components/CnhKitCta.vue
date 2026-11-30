@@ -1,15 +1,33 @@
 <script setup>
-import { ref, useId } from "vue";
+import { computed, ref, useId } from "vue";
+import { useRoute } from "vue-router";
 import { ShoppingBag } from "lucide-vue-next";
 import { cnhKitOffer } from "../config/cnhKit";
 
 const open = ref(false);
 const noticeId = useId();
+const route = useRoute();
+
+// Repassa as UTMs da landing para o checkout, para a Eduzz atribuir a venda ao anúncio.
+const TRACKING_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"];
+const checkoutHref = computed(() => {
+  if (!cnhKitOffer.checkoutUrl) return "";
+  const url = new URL(cnhKitOffer.checkoutUrl);
+  for (const key of TRACKING_KEYS) {
+    const value = route.query[key];
+    if (typeof value === "string" && value) url.searchParams.set(key, value);
+  }
+  return url.toString();
+});
+
+function trackCheckout() {
+  if (typeof window.fbq === "function") window.fbq("track", "InitiateCheckout");
+}
 </script>
 
 <template>
   <div class="kit-cta">
-    <a v-if="cnhKitOffer.checkoutUrl" :href="cnhKitOffer.checkoutUrl" class="kit-button">
+    <a v-if="checkoutHref" :href="checkoutHref" class="kit-button" @click="trackCheckout">
       <ShoppingBag :size="18" aria-hidden="true" /> Quero estudar para a prova
     </a>
     <button v-else type="button" class="kit-button" :aria-expanded="open" :aria-controls="noticeId" @click="open = !open">
