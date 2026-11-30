@@ -19,6 +19,33 @@
     {
       "source": "/logs.json",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/acesso-9b740fcd59a54d23b944/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/acesso-9b740fcd59a54d23b944/Simulado-01.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Simulado-01.pdf\""
+        }
+      ]
+    },
+    {
+      "source": "/acesso-9b740fcd59a54d23b944/Simulado-02.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Simulado-02.pdf\""
+        }
+      ]
     }
   ],
   "rewrites": [
