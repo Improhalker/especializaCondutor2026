@@ -10,7 +10,6 @@ import {
   X,
 } from "lucide-vue-next";
 import CnhVslPlayer from "../components/CnhVslPlayer.vue";
-import CnhPurchasePreview from "../components/CnhPurchasePreview.vue";
 import CnhKitCta from "../components/CnhKitCta.vue";
 import TestimonialCard from "../components/testimonials/TestimonialCard.vue";
 import { getTestimonials } from "../services/api";
@@ -105,7 +104,7 @@ const questions = [
           <CnhKitCta />
           <template v-if="cnhKitOffer.checkoutUrl">
             <p v-if="cnhKitOffer.price" class="cnh-price">{{ cnhKitOffer.price }}</p>
-            <p class="cnh-format"><LockKeyhole :size="15" aria-hidden="true" /> Pagamento pela Kiwify</p>
+            <p class="cnh-format"><LockKeyhole :size="15" aria-hidden="true" /> Pagamento pela Eduzz</p>
             <RouterLink class="cnh-more" :to="{ hash: '#kit' }">Ver o que vem no kit</RouterLink>
           </template>
           <span class="cnh-format"><Smartphone :size="17" aria-hidden="true" /> Estude pelo celular ou imprima</span>
@@ -143,7 +142,7 @@ const questions = [
             <p v-if="cnhKitOffer.price" class="cnh-price">{{ cnhKitOffer.price }}</p>
             <CnhKitCta />
             <template v-if="cnhKitOffer.checkoutUrl">
-              <p class="cnh-format"><LockKeyhole :size="15" aria-hidden="true" /> Pagamento pela Kiwify</p>
+              <p class="cnh-format"><LockKeyhole :size="15" aria-hidden="true" /> Pagamento pela Eduzz</p>
             </template>
           </div>
         </div>
@@ -219,7 +218,6 @@ const questions = [
         </nav>
       </div>
     </footer>
-    <CnhPurchasePreview />
   </div>
 </template>
 

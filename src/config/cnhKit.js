@@ -1,17 +1,5 @@
 export const cnhKitOffer = {
   videoUrl: new URL("../assets/vsl-kit-aprovacao.mp4", import.meta.url).href,
-  checkoutUrl: "",
+  checkoutUrl: "https://chk.eduzz.com/40QRPJP19B",
   price: "",
-  buyerFirstNames: [
-    "Lucas",
-    "Mariana",
-    "Gael",
-    "Clarice",
-    "Enzo",
-    "Isis",
-    "Tiago",
-    "Aurora",
-    "Bruno",
-    "Cora",
-  ],
 };
