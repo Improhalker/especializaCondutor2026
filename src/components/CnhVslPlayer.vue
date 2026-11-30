@@ -9,7 +9,7 @@ const video = ref(null);
 const toggle = ref(null);
 const started = ref(false);
 const playing = ref(false);
-const muted = ref(false);
+const muted = ref(true);
 const position = ref(0);
 const duration = ref(0);
 const error = ref("");
@@ -50,21 +50,24 @@ async function expand() {
 <template>
   <div ref="frame" class="vsl" role="group" aria-label="Apresentação em vídeo do Kit Aprovação Teórica">
     <div class="screen">
-      <video ref="video" :src="cnhKitOffer.videoUrl" playsinline preload="none"
+      <video ref="video" :src="cnhKitOffer.videoUrl" autoplay muted playsinline preload="metadata"
         aria-label="Apresentação do Kit Aprovação Teórica"
         @timeupdate="position = video.currentTime"
         @loadedmetadata="duration = video.duration"
-        @playing="playing = true"
+        @playing="playing = true; started = true"
         @pause="playing = false"
         @ended="playing = false"
         @volumechange="muted = video.muted"
         @error="error = 'Não foi possível carregar o vídeo. Tente reproduzir novamente.'"
       ></video>
-      <button v-if="!started" class="cover" type="button" aria-label="Assistir à apresentação com som" @click="play">
+      <button v-if="playing && muted" class="sound-prompt" type="button" @click="video.muted = false">
+        <Volume2 :size="18" aria-hidden="true" /> Toque para ativar o som
+      </button>
+      <button v-if="!started" class="cover" type="button" aria-label="Reproduzir vídeo" @click="play">
         <img :src="cover" alt="" fetchpriority="high" width="960" height="1200" />
         <span class="cover-copy">
           <span class="cover-title">Kit Aprovação<br /><em>Prova Teórica</em></span>
-          <span class="cover-play"><Play :size="21" fill="currentColor" aria-hidden="true" /> Assistir com som</span>
+          <span class="cover-play"><Play :size="21" fill="currentColor" aria-hidden="true" /> Reproduzir vídeo</span>
           <span class="runtime">1 min 14 s</span>
         </span>
       </button>
@@ -87,13 +90,18 @@ async function expand() {
 
 <style scoped>
 .vsl {
-  margin: 0 auto clamp(22px, 4vw, 40px);
+  margin: clamp(28px, 4vw, 44px) auto 0;
   width: min(100%, 820px, 104svh);
   overflow: hidden;
   border: 1px solid #52657b;
   border-radius: clamp(10px, 2vw, 18px);
   background: #070d15;
   box-shadow: 0 18px 55px #0006;
+}
+.sound-prompt { position: absolute; z-index: 1; top: 8px; right: 8px; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 7px 12px; border: 1px solid #ffcf42; border-radius: 24px; background: #102238; color: #fff; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sound-hint { 50% { box-shadow: 0 0 0 4px #ffcf4266; } }
+  .sound-prompt { animation: sound-hint 1.8s ease-in-out 3; }
 }
 .screen { position: relative; aspect-ratio: 16/9; background: black; }
 video { display: block; width: 100%; height: 100%; object-fit: contain; }

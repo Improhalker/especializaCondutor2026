@@ -10,10 +10,10 @@ const noticeId = useId();
 <template>
   <div class="kit-cta">
     <a v-if="cnhKitOffer.checkoutUrl" :href="cnhKitOffer.checkoutUrl" class="kit-button">
-      <ShoppingBag :size="18" aria-hidden="true" /> Quero meu kit de estudos
+      <ShoppingBag :size="18" aria-hidden="true" /> Quero estudar para a prova
     </a>
     <button v-else type="button" class="kit-button" :aria-expanded="open" :aria-controls="noticeId" @click="open = !open">
-      <ShoppingBag :size="18" aria-hidden="true" /> Quero meu kit de estudos
+      <ShoppingBag :size="18" aria-hidden="true" /> Quero estudar para a prova
     </button>
     <p v-show="open" :id="noticeId">As vendas abrem em breve. O pagamento pela Kiwify ficará disponível aqui.</p>
   </div>

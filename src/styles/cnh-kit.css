@@ -271,3 +271,4 @@
     .cnh-pdfs li:hover img { transform: perspective(500px) rotateY(-10deg) rotateZ(-2deg) translateY(-2px); }
   }
 }
+.watch-note { text-align: center; color: var(--cnh-accent); font-weight: 700; margin: 12px auto; }

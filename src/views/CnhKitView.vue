@@ -92,13 +92,15 @@ const questions = [
     <a class="cnh-skip" href="#conteudo-principal">Pular para o conteúdo</a>
     <main id="conteudo-principal" tabindex="-1">
       <section class="cnh-hero cnh-wrap" aria-labelledby="cnh-title">
-        <CnhVslPlayer />
+
         <div class="kit-lead">
-          <h1 id="cnh-title">Errou no simulado?<strong>Saiba o que revisar.</strong></h1>
+          <h1 id="cnh-title">Vai fazer a prova teórica do Detran <strong>pela primeira vez?</strong></h1>
           <p class="cnh-intro">
-            Prepare-se para a prova teórica da CNH com 105 questões comentadas e um plano de sete dias para praticar, corrigir e voltar ao que você errou.
+            Aprenda a reconhecer placas e a resolver situações de trânsito com 105 questões comentadas e um plano de sete dias para estudar para a primeira CNH.
           </p>
         </div>
+        <CnhVslPlayer />
+        <p class="watch-note">↑ Assista ao vídeo acima para entender como funciona</p>
         <div class="cnh-hero-actions">
           <CnhKitCta />
           <template v-if="cnhKitOffer.checkoutUrl">
@@ -112,7 +114,13 @@ const questions = [
 
       <section id="kit" class="cnh-section cnh-wrap" aria-labelledby="cnh-kit-title">
         <div class="cnh-offer">
-          <h2 id="cnh-kit-title">O que vem no kit</h2>
+          <h2 id="cnh-kit-title">O que vou aprender?</h2>
+          <p>Você vai praticar como identificar uma placa de parada obrigatória, interpretar regras de preferência e reconhecer situações de risco. Os exercícios também abordam primeiros socorros, meio ambiente, cidadania e mecânica básica.</p>
+          <h3>Para quem é esse conteúdo?</h3>
+          <p>Para quem está tirando a primeira CNH e ainda se confunde com as placas ou fica em dúvida entre duas alternativas. O gabarito explica a resposta para você entender o erro e saber o que revisar.</p>
+          <h3>Como começo a estudar?</h3>
+          <p>Extraia o arquivo ZIP do kit e abra Comece-aqui.html no navegador. Comece pelo primeiro bloco de 20 questões, confira suas respostas no gabarito e anote suas dúvidas no Caderno de Erros. Depois, use os cartões para revisar antes do próximo bloco.</p>
+          <h3>O que vem no kit?</h3>
           <p class="kit-edition">A edição atual traz mais 15 questões além das 90 apresentadas no vídeo.</p>
           <p class="cnh-offer-lead">
             <FileText :size="18" aria-hidden="true" /> 5 PDFs, com 105 questões comentadas ao todo
@@ -143,7 +151,7 @@ const questions = [
 
       <section class="cnh-section cnh-wrap cnh-preview" aria-labelledby="cnh-preview-title">
         <div class="cnh-preview-intro">
-          <h2 id="cnh-preview-title">Teste o que você já sabe</h2>
+          <h2 id="cnh-preview-title">Você reconhece esta placa?</h2>
           <p>Responda a uma questão do kit e veja como funciona o gabarito comentado.</p>
         </div>
         <div class="cnh-question">
@@ -184,7 +192,7 @@ const questions = [
       </section>
 
       <section class="cnh-section cnh-wrap cnh-faq" aria-labelledby="cnh-faq-title">
-        <h2 id="cnh-faq-title">Perguntas frequentes</h2>
+        <h2 id="cnh-faq-title">Dúvidas antes de começar</h2>
         <details v-for="item in questions" :key="item.question">
           <summary>{{ item.question }} <ChevronDown :size="21" aria-hidden="true" /></summary>
           <p>{{ item.answer }}</p>
