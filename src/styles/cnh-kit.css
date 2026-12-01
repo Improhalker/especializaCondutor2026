@@ -190,14 +190,8 @@
 .kit-label::before { content: ""; width: 28px; height: 3px; background: currentColor; }
 .cnh-hero-actions > .kit-cta, .cnh-purchase > .kit-cta { width: min(100%, 370px); }
 .kit-edition { text-align: center; color: var(--cnh-muted); }
-.kit-review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
 .kit-reviews > p:not(.kit-label), .kit-last > p { color: var(--cnh-muted); }
-.kit-review-grid :deep(.testimonial-card) {
-  color-scheme: light;
-  border-top: 4px solid var(--cnh-accent);
-  background: #f1f5f9;
-}
-.kit-review-grid :deep(.testimonial-quote) { color: #426281; }
+.kit-reviews > p:not(.kit-label) { margin: 0 0 22px; }
 .kit-last {
   padding: clamp(25px, 5vw, 48px);
   margin-bottom: 52px;

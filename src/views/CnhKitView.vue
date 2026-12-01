@@ -21,8 +21,7 @@ import {
 } from "lucide-vue-next";
 import CnhVslPlayer from "../components/CnhVslPlayer.vue";
 import CnhKitCta from "../components/CnhKitCta.vue";
-import TestimonialCard from "../components/testimonials/TestimonialCard.vue";
-import { getTestimonials } from "../services/api";
+import CnhKitReviews from "../components/CnhKitReviews.vue";
 import coverMain from "../assets/cnh-kit-pdf-1.webp";
 import coverExtras from "../assets/cnh-kit-pdf-2.webp";
 import coverCards from "../assets/cnh-kit-pdf-3.webp";
@@ -153,7 +152,6 @@ const answers = [
 ];
 const correctAnswer = "Parada obrigatória";
 const selectedAnswer = ref("");
-const testimonials = ref([]);
 
 // Barra fixa de compra: aparece depois que o botão do topo sai da tela e some
 // quando outro botão de compra já está visível, para não repetir o CTA.
@@ -193,14 +191,6 @@ onBeforeUnmount(() => {
   cancelAnimationFrame(frame);
 });
 
-onMounted(async () => {
-  try {
-    testimonials.value = (await getTestimonials()).slice(0, 3);
-  } catch {
-    // A oferta funciona mesmo quando os depoimentos estão indisponíveis.
-    testimonials.value = [];
-  }
-});
 
 const questions = [
   {
@@ -378,13 +368,11 @@ const questions = [
         </div>
       </section>
 
-      <section v-if="testimonials.length" class="cnh-section cnh-wrap kit-reviews" aria-labelledby="kit-reviews">
+      <section class="cnh-section cnh-wrap kit-reviews" aria-labelledby="kit-reviews">
         <p class="kit-label">Depoimentos</p>
-        <h2 id="kit-reviews">Quem já estudou com a Especializa</h2>
-        <p>Alunos dos cursos de especialização contam como foi a experiência com a escola.</p>
-        <div class="kit-review-grid">
-          <TestimonialCard v-for="item in testimonials" :key="item.id" :name="item.name" :content="item.content" :rating="item.rating" :avatar-url="item.avatar?.url" :avatar-alt="item.avatar?.alt_text" />
-        </div>
+        <h2 id="kit-reviews">Quem já estudou com o kit</h2>
+        <p>Nomes abreviados e sem foto, para preservar a privacidade de quem comentou.</p>
+        <CnhKitReviews />
       </section>
 
       <section class="cnh-section cnh-wrap cnh-faq" aria-labelledby="cnh-faq-title">
