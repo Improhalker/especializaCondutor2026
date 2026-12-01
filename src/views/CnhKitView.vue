@@ -2,11 +2,21 @@
 import { onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import {
+  BookOpenCheck,
   Check,
   ChevronDown,
-  FileText,
+  CircleAlert,
+  HeartPulse,
+  Leaf,
   LockKeyhole,
+  Monitor,
+  PenLine,
+  RotateCcw,
+  Scale,
+  ShieldCheck,
+  Signpost,
   Smartphone,
+  Wrench,
   X,
 } from "lucide-vue-next";
 import CnhVslPlayer from "../components/CnhVslPlayer.vue";
@@ -18,34 +28,121 @@ import coverExtras from "../assets/cnh-kit-pdf-2.webp";
 import coverCards from "../assets/cnh-kit-pdf-3.webp";
 import coverErrors from "../assets/cnh-kit-pdf-4.webp";
 import coverChecklist from "../assets/cnh-kit-pdf-5.webp";
+import pageQuestions from "../assets/cnh-kit-dentro-questoes.webp";
+import pageScenarios from "../assets/cnh-kit-dentro-cenarios.webp";
+import pageCards from "../assets/cnh-kit-dentro-cartoes.webp";
+import pageErrors from "../assets/cnh-kit-dentro-erros.webp";
+import pageChecklist from "../assets/cnh-kit-dentro-checklist.webp";
+import pagePlan from "../assets/cnh-kit-dentro-plano.webp";
 import { cnhKitOffer } from "../config/cnhKit";
+
+const highlights = [
+  { value: "105", label: "questões comentadas" },
+  { value: "5", label: "PDFs para celular ou impressão" },
+  { value: "24", label: "cartões de revisão" },
+  { value: "7", label: "dias de plano de estudo" },
+];
 
 const pdfs = [
   {
     title: "Kit Aprovação Teórica",
-    description: "60 questões em três blocos de 20 com gabarito comentado, plano de 7 dias, guia com 14 referências de sinalização e 20 pontos de atenção.",
+    pages: "31 páginas",
+    lead: "O caderno principal. É por ele que você começa.",
+    items: [
+      "60 questões em três blocos de 20, com folha de respostas",
+      "Gabarito comentado que explica a regra por trás de cada resposta",
+      "Guia com 14 placas e 20 pontos de atenção que costumam confundir",
+    ],
     cover: coverMain,
+    page: pageQuestions,
+    pageAlt: "Página do Bloco de treino 1, com questões de legislação e sinalização",
   },
   {
     title: "Caderno de Questões Extras",
-    description: "45 questões sobre situações de trânsito, em três práticas de 15, com folhas de resposta e gabarito comentado.",
+    pages: "20 páginas",
+    lead: "Situações do dia a dia para treinar a decisão, e não só decorar.",
+    example: "O sinal está verde, mas a fila ocupa toda a saída do cruzamento. Qual é a ação correta?",
+    items: [
+      "45 questões em três práticas de 15",
+      "Cruzamentos, ultrapassagem, chuva, socorro e outras situações",
+      "Gabarito comentado com a referência da regra",
+    ],
     cover: coverExtras,
+    page: pageScenarios,
+    pageAlt: "Página da Prática extra 1, com questões sobre situações de trânsito",
   },
   {
     title: "Cartões de Revisão",
-    description: "24 cartões de pergunta e resposta, em seis temas, para tentar responder de memória.",
+    pages: "10 páginas",
+    lead: "Perguntas curtas para responder de memória. A resposta fica na página seguinte.",
+    items: [
+      "24 cartões em seis temas",
+      "Revisões rápidas, no celular ou impressos",
+      "Cada resposta indica onde conferir a regra",
+    ],
     cover: coverCards,
+    page: pageCards,
+    pageAlt: "Página com os cartões de revisão 1 a 6",
   },
   {
     title: "Caderno de Erros",
-    description: "Placar de prática, 12 fichas de correção e uma folha de revisão espaçada.",
+    pages: "7 páginas",
+    lead: "Cada erro vira uma regra escrita com as suas palavras.",
+    items: [
+      "Placar para acompanhar seus acertos a cada bloco",
+      "12 fichas de correção: o que confundiu, qual é a regra e onde consultar",
+      "Revisão espaçada depois de 1, 3 e 7 dias",
+    ],
     cover: coverErrors,
+    page: pageErrors,
+    pageAlt: "Página com as fichas de correção do Caderno de Erros",
   },
   {
     title: "Checklist da Prova",
-    description: "Uma página para conferir na véspera, antes de começar e enquanto responde.",
+    pages: "1 página",
+    lead: "Para chegar ao dia do exame sem esquecer nada.",
+    items: [
+      "O que conferir na véspera",
+      "O que observar antes de começar e enquanto responde",
+      "A regra nacional da prova: 30 questões e mínimo de 20 acertos",
+    ],
     cover: coverChecklist,
+    page: pageChecklist,
+    pageAlt: "Checklist para o dia da prova, com itens para a véspera e para o exame",
   },
+];
+
+const webPages = [
+  { title: "Treino com correção", text: "Responda os blocos dos PDFs 01 e 02 e veja o resultado na hora." },
+  { title: "Vocabulário", text: "Termos como bordo da pista, faixa de trânsito e ponto cego, explicados." },
+  { title: "Biblioteca", text: "Todos os cadernos organizados em um só lugar." },
+];
+
+const steps = [
+  { icon: PenLine, title: "Treine", text: "Resolva um bloco sem consultar e marque as respostas que deu no chute." },
+  { icon: BookOpenCheck, title: "Entenda", text: "Confira o gabarito comentado. Ele explica a regra, e não só a letra certa." },
+  { icon: RotateCcw, title: "Revise", text: "Anote o erro no caderno, use os cartões e refaça depois de 1, 3 e 7 dias." },
+];
+
+const topics = [
+  { icon: Scale, label: "Legislação" },
+  { icon: Signpost, label: "Sinalização" },
+  { icon: ShieldCheck, label: "Direção defensiva" },
+  { icon: HeartPulse, label: "Primeiros socorros" },
+  { icon: Leaf, label: "Meio ambiente e cidadania" },
+  { icon: Wrench, label: "Mecânica básica" },
+];
+
+const forWho = [
+  "Vai fazer a prova teórica da primeira habilitação",
+  "Se confunde com placas parecidas ou fica entre duas alternativas",
+  "Quer estudar com um roteiro, e não com questões soltas",
+  "Já fez a prova e quer entender onde errou",
+];
+
+const notFor = [
+  "Não é material oficial do Detran nem substitui as orientações do seu estado.",
+  "Não garante aprovação. O kit organiza o seu treino, e o resultado vem da sua prática.",
 ];
 
 const answers = [
@@ -73,7 +170,7 @@ const questions = [
   },
   {
     question: "Posso estudar pelo celular?",
-    answer: "Sim. Extraia o ZIP e abra os cinco PDFs no celular, tablet ou computador. Para usar o treino interativo, mantenha a pasta reunida e abra Comece-aqui.html em um navegador com JavaScript. Os PDFs também podem ser impressos.",
+    answer: "Sim. Os cinco PDFs abrem no celular, no tablet ou no computador, e também podem ser impressos. O guia Comece aqui, que vem no ZIP, traz o link para o treino com correção no navegador.",
   },
   {
     question: "Quais assuntos aparecem nos simulados?",
@@ -111,41 +208,77 @@ const questions = [
         </div>
       </section>
 
-      <section id="kit" class="cnh-section cnh-wrap" aria-labelledby="cnh-kit-title">
-        <div class="cnh-offer">
-          <h2 id="cnh-kit-title">O que vou aprender?</h2>
-          <p>Você vai praticar como identificar uma placa de parada obrigatória, interpretar regras de preferência e reconhecer situações de risco. Os exercícios também abordam primeiros socorros, meio ambiente, cidadania e mecânica básica.</p>
-          <h3>Para quem é esse conteúdo?</h3>
-          <p>Para quem está tirando a primeira CNH e ainda se confunde com as placas ou fica em dúvida entre duas alternativas. O gabarito explica a resposta para você entender o erro e saber o que revisar.</p>
-          <h3>Como começo a estudar?</h3>
-          <p>Extraia o arquivo ZIP do kit e abra Comece-aqui.html no navegador. Comece pelo primeiro bloco de 20 questões, confira suas respostas no gabarito e anote suas dúvidas no Caderno de Erros. Depois, use os cartões para revisar antes do próximo bloco.</p>
-          <h3>O que vem no kit?</h3>
-          <p class="kit-edition">A edição atual traz mais 15 questões além das 90 apresentadas no vídeo.</p>
-          <p class="cnh-offer-lead">
-            <FileText :size="18" aria-hidden="true" /> 5 PDFs, com 105 questões comentadas ao todo
-          </p>
-          <ol class="cnh-pdfs">
-            <li v-for="(pdf, index) in pdfs" :key="pdf.title">
-              <img :src="pdf.cover" alt="" width="240" height="339" loading="lazy" />
+      <section id="kit" class="cnh-section cnh-wrap kit-inside" aria-labelledby="cnh-kit-title">
+        <header class="kit-head">
+          <p class="kit-label">Por dentro do kit</p>
+          <h2 id="cnh-kit-title">Tudo o que você recebe para estudar com método</h2>
+          <p>São cinco PDFs que se completam: você treina, entende o porquê de cada resposta, anota o que errou e revisa antes da prova. As imagens abaixo são páginas reais de cada caderno.</p>
+        </header>
+
+        <ul class="kit-stats" aria-label="O kit em números">
+          <li v-for="item in highlights" :key="item.label">
+            <strong>{{ item.value }}</strong>
+            <span>{{ item.label }}</span>
+          </li>
+        </ul>
+
+        <ol class="kit-books">
+          <li v-for="(pdf, index) in pdfs" :key="pdf.title" class="kit-book">
+            <figure class="kit-shot">
+              <img class="kit-page" :src="pdf.page" :alt="pdf.pageAlt" width="720" height="654" loading="lazy" />
+              <img class="kit-cover" :src="pdf.cover" alt="" width="240" height="339" loading="lazy" />
+            </figure>
+            <div class="kit-book-text">
+              <p class="kit-book-meta"><span>PDF {{ index + 1 }}</span> {{ pdf.pages }}</p>
+              <h3>{{ pdf.title }}</h3>
+              <p class="kit-book-lead">{{ pdf.lead }}</p>
+              <p v-if="pdf.example" class="kit-book-example">“{{ pdf.example }}”</p>
+              <ul>
+                <li v-for="item in pdf.items" :key="item"><Check :size="18" aria-hidden="true" /> {{ item }}</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="kit-web">
+          <div class="kit-web-intro">
+            <Monitor :size="26" aria-hidden="true" />
+            <div>
+              <h3>E mais três páginas para estudar no navegador</h3>
+              <p>O guia Comece aqui, que vem no ZIP, abre essas páginas no site da Especializa Condutor.</p>
+            </div>
+          </div>
+          <ul>
+            <li v-for="item in webPages" :key="item.title"><strong>{{ item.title }}</strong> {{ item.text }}</li>
+          </ul>
+        </div>
+
+        <div class="cnh-purchase kit-buy">
+          <p class="kit-edition">Edição atual: 105 questões, 15 a mais do que as 90 apresentadas no vídeo.</p>
+          <p v-if="cnhKitOffer.price" class="cnh-price">{{ cnhKitOffer.price }}</p>
+          <CnhKitCta />
+          <p v-if="cnhKitOffer.checkoutUrl" class="cnh-format"><LockKeyhole :size="15" aria-hidden="true" /> Pagamento pela Eduzz. O kit chega no seu e-mail depois da confirmação.</p>
+        </div>
+      </section>
+
+      <section class="cnh-section cnh-wrap kit-method" aria-labelledby="kit-method-title">
+        <div class="kit-method-text">
+          <p class="kit-label">Como você vai estudar</p>
+          <h2 id="kit-method-title">Um roteiro de sete dias, no seu ritmo</h2>
+          <p>O plano já vem montado. Se você tiver menos tempo, adapte as sessões à sua rotina. O que importa é repetir o ciclo:</p>
+          <ol class="kit-steps">
+            <li v-for="(step, index) in steps" :key="step.title">
+              <span class="kit-step-icon"><component :is="step.icon" :size="20" aria-hidden="true" /></span>
               <div>
-                <span class="cnh-pdf-number">PDF {{ index + 1 }}</span>
-                <h3>{{ pdf.title }}</h3>
-                <p>{{ pdf.description }}</p>
+                <h3>{{ index + 1 }}. {{ step.title }}</h3>
+                <p>{{ step.text }}</p>
               </div>
             </li>
           </ol>
-          <p class="cnh-extras">
-            <Check :size="18" aria-hidden="true" />
-            O arquivo ZIP também traz três páginas para estudar no navegador: biblioteca, treino com correção e vocabulário.
-          </p>
-          <div class="cnh-purchase">
-            <p v-if="cnhKitOffer.price" class="cnh-price">{{ cnhKitOffer.price }}</p>
-            <CnhKitCta />
-            <template v-if="cnhKitOffer.checkoutUrl">
-              <p class="cnh-format"><LockKeyhole :size="15" aria-hidden="true" /> Pagamento pela Eduzz</p>
-            </template>
-          </div>
         </div>
+        <figure class="kit-shot kit-shot-plan">
+          <img class="kit-page" :src="pagePlan" alt="Página Seu plano de 7 dias, com uma tarefa para cada dia" width="720" height="654" loading="lazy" />
+        </figure>
       </section>
 
       <section class="cnh-section cnh-wrap cnh-preview" aria-labelledby="cnh-preview-title">
@@ -178,6 +311,27 @@ const questions = [
               O formato de oito lados ajuda a reconhecer essa placa mesmo de longe.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section class="cnh-section cnh-wrap kit-fit" aria-labelledby="kit-topics-title">
+        <div class="kit-topics">
+          <p class="kit-label">Assuntos</p>
+          <h2 id="kit-topics-title">O que você vai praticar</h2>
+          <p>As questões cobrem os mesmos temas da prova teórica da primeira habilitação.</p>
+          <ul>
+            <li v-for="topic in topics" :key="topic.label"><component :is="topic.icon" :size="19" aria-hidden="true" /> {{ topic.label }}</li>
+          </ul>
+        </div>
+        <div class="kit-audience">
+          <h3>O kit é para você se:</h3>
+          <ul class="kit-yes">
+            <li v-for="item in forWho" :key="item"><Check :size="18" aria-hidden="true" /> {{ item }}</li>
+          </ul>
+          <h3>Para ser transparente:</h3>
+          <ul class="kit-no">
+            <li v-for="item in notFor" :key="item"><CircleAlert :size="18" aria-hidden="true" /> {{ item }}</li>
+          </ul>
         </div>
       </section>
 
