@@ -389,3 +389,43 @@
   .kit-book:nth-child(even) .kit-shot { order: 0; }
   .kit-shot { max-width: 520px; }
 }
+
+/* CTA depois da questão de exemplo */
+.kit-inline-cta { display: grid; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--cnh-line); }
+.kit-inline-cta p { margin: 0; color: var(--cnh-text); font-weight: 700; }
+
+/* Barra fixa de compra */
+.kit-sticky {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  padding-block: 12px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid #ffc72c59;
+  background: #081322eb;
+  box-shadow: 0 -10px 30px #0007;
+  backdrop-filter: blur(10px);
+  transform: translateY(110%);
+  visibility: hidden;
+}
+.kit-sticky.is-visible { transform: none; visibility: visible; }
+.kit-sticky-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.kit-sticky-info { display: grid; gap: 1px; margin: 0; line-height: 1.25; }
+.kit-sticky-info strong { font-size: 1rem; }
+.kit-sticky-info > span { color: var(--cnh-accent); font-weight: 800; }
+.kit-sticky-extra { color: var(--cnh-muted); font-weight: 400; }
+.kit-sticky .kit-cta { flex: 0 1 340px; }
+.kit-sticky :deep(.kit-button) { min-height: 48px; padding-block: .7rem; }
+.cnh-footer { padding-bottom: 104px; }
+
+@media (max-width: 650px) {
+  .kit-sticky { padding-block: 10px calc(10px + env(safe-area-inset-bottom)); }
+  .kit-sticky-inner { gap: 12px; }
+  .kit-sticky-info strong, .kit-sticky-extra { display: none; }
+  .kit-sticky-info > span { font-size: .95rem; white-space: nowrap; }
+  .kit-sticky .kit-cta { flex: 1 1 auto; }
+  .kit-sticky :deep(.kit-button) { gap: .45rem; padding-inline: .8rem; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-sticky { transition: transform .3s ease, visibility .3s; }
+}

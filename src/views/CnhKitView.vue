@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { RouterLink } from "vue-router";
 import {
   BookOpenCheck,
@@ -154,6 +154,45 @@ const answers = [
 const correctAnswer = "Parada obrigatória";
 const selectedAnswer = ref("");
 const testimonials = ref([]);
+
+// Barra fixa de compra: aparece depois que o botão do topo sai da tela e some
+// quando outro botão de compra já está visível, para não repetir o CTA.
+const heroActions = ref(null);
+const buyBox = ref(null);
+const lastBox = ref(null);
+const ctaState = reactive({ heroPassed: false, buyVisible: false, lastVisible: false });
+const showSticky = computed(() => Boolean(cnhKitOffer.checkoutUrl) && ctaState.heroPassed && !ctaState.buyVisible && !ctaState.lastVisible);
+let frame = 0;
+
+function isOnScreen(element) {
+  if (!element) return false;
+  const rect = element.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight;
+}
+
+function updateCtaState() {
+  frame = 0;
+  // O botão do topo conta como "passado" só quando já saiu por cima da tela.
+  ctaState.heroPassed = Boolean(heroActions.value) && heroActions.value.getBoundingClientRect().bottom < 0;
+  ctaState.buyVisible = isOnScreen(buyBox.value);
+  ctaState.lastVisible = isOnScreen(lastBox.value);
+}
+
+function scheduleCtaUpdate() {
+  if (!frame) frame = requestAnimationFrame(updateCtaState);
+}
+
+onMounted(() => {
+  updateCtaState();
+  window.addEventListener("scroll", scheduleCtaUpdate, { passive: true });
+  window.addEventListener("resize", scheduleCtaUpdate, { passive: true });
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", scheduleCtaUpdate);
+  window.removeEventListener("resize", scheduleCtaUpdate);
+  cancelAnimationFrame(frame);
+});
+
 onMounted(async () => {
   try {
     testimonials.value = (await getTestimonials()).slice(0, 3);
@@ -197,7 +236,7 @@ const questions = [
         </div>
         <CnhVslPlayer />
         <p class="watch-note">↑ Assista ao vídeo acima para entender como funciona</p>
-        <div class="cnh-hero-actions">
+        <div ref="heroActions" class="cnh-hero-actions">
           <CnhKitCta />
           <template v-if="cnhKitOffer.checkoutUrl">
             <p v-if="cnhKitOffer.price" class="cnh-price">{{ cnhKitOffer.price }}</p>
@@ -253,7 +292,7 @@ const questions = [
           </ul>
         </div>
 
-        <div class="cnh-purchase kit-buy">
+        <div ref="buyBox" class="cnh-purchase kit-buy">
           <p class="kit-edition">Edição atual: 105 questões, 15 a mais do que as 90 apresentadas no vídeo.</p>
           <p v-if="cnhKitOffer.price" class="cnh-price">{{ cnhKitOffer.price }}</p>
           <CnhKitCta />
@@ -311,6 +350,10 @@ const questions = [
               O formato de oito lados ajuda a reconhecer essa placa mesmo de longe.
             </p>
           </div>
+          <div v-if="selectedAnswer" class="kit-inline-cta">
+            <p>Essa é 1 das 105 questões comentadas do kit.</p>
+            <CnhKitCta />
+          </div>
         </div>
       </section>
 
@@ -351,12 +394,22 @@ const questions = [
           <p>{{ item.answer }}</p>
         </details>
       </section>
-      <section class="cnh-section cnh-wrap kit-last">
+      <section ref="lastBox" class="cnh-section cnh-wrap kit-last">
         <h2>Comece pelo primeiro simulado</h2>
         <p>Separe uma folha para as respostas. Ao terminar o bloco, use o gabarito para escolher o que revisar amanhã.</p>
         <CnhKitCta />
       </section>
     </main>
+
+    <aside class="kit-sticky" :class="{ 'is-visible': showSticky }" aria-label="Comprar o Kit Aprovação Teórica" :aria-hidden="!showSticky" :inert="!showSticky">
+      <div class="cnh-wrap kit-sticky-inner">
+        <p class="kit-sticky-info">
+          <strong>Kit Aprovação Teórica</strong>
+          <span>{{ cnhKitOffer.price }}<span class="kit-sticky-extra"> · 105 questões comentadas</span></span>
+        </p>
+        <CnhKitCta label="Quero o kit" />
+      </div>
+    </aside>
 
     <footer class="cnh-footer">
       <div class="cnh-wrap cnh-footer-inner">

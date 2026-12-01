@@ -4,6 +4,9 @@ import { useRoute } from "vue-router";
 import { ShoppingBag } from "lucide-vue-next";
 import { cnhKitOffer } from "../config/cnhKit";
 
+const props = defineProps({
+  label: { type: String, default: "Quero estudar para a prova" },
+});
 const open = ref(false);
 const noticeId = useId();
 const route = useRoute();
@@ -28,10 +31,10 @@ function trackCheckout() {
 <template>
   <div class="kit-cta">
     <a v-if="checkoutHref" :href="checkoutHref" class="kit-button" @click="trackCheckout">
-      <ShoppingBag :size="18" aria-hidden="true" /> Quero estudar para a prova
+      <ShoppingBag :size="18" aria-hidden="true" /> {{ props.label }}
     </a>
     <button v-else type="button" class="kit-button" :aria-expanded="open" :aria-controls="noticeId" @click="open = !open">
-      <ShoppingBag :size="18" aria-hidden="true" /> Quero estudar para a prova
+      <ShoppingBag :size="18" aria-hidden="true" /> {{ props.label }}
     </button>
     <p v-show="open" :id="noticeId">As vendas abrem em breve. O pagamento pela Eduzz ficará disponível aqui.</p>
   </div>
