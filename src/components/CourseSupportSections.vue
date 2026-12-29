@@ -16,6 +16,14 @@ defineEmits(["retry"]);
 </script>
 
 <template>
+  <section id="como-funciona" class="section container process">
+    <div class="section-heading">
+      <h2>Como funciona</h2>
+      <p>Três passos entre escolher o curso e começar a estudar.</p>
+    </div>
+    <ProcessJourney />
+  </section>
+
   <div v-if="error" class="container feedback" role="alert">
     <p>Não foi possível carregar os depoimentos e as perguntas frequentes.</p>
     <button class="button" type="button" @click="$emit('retry')">
@@ -25,39 +33,14 @@ defineEmits(["retry"]);
   <SkeletonTestimonials v-if="loading" />
   <TestimonialsSection v-else-if="!error" :testimonials="testimonials" />
 
-  <section id="como-funciona" class="section container process">
-    <div class="section-heading">
-      <p class="eyebrow">COMO FUNCIONA</p>
-      <h2>Da escolha do curso ao seu próximo passo.</h2>
-    </div>
-    <ProcessJourney />
-  </section>
-
-  <section class="cta-band">
-    <div class="container cta-inner">
-      <div>
-        <p class="eyebrow light">PRONTO PARA AVANÇAR?</p>
-        <h2>Seu próximo curso<br />começa com uma conversa.</h2>
-      </div>
-      <a
-        class="button button-white"
-        data-analytics-kind="whatsapp"
-        data-analytics-label="WhatsApp · Faixa de atendimento"
-        :href="whatsappUrl('Olá! Gostaria de saber mais sobre os cursos da Especializa Condutor.')"
-      >
-        <WhatsAppIcon /> Falar no WhatsApp
-      </a>
-    </div>
-  </section>
-
   <section
     v-if="loading || (!error && faqs.length)"
     class="section container faq"
     :aria-busy="loading"
+    data-float-hide
   >
     <div class="section-heading">
-      <p class="eyebrow">DÚVIDAS FREQUENTES</p>
-      <h2>Informação clara para você decidir.</h2>
+      <h2>Perguntas frequentes</h2>
     </div>
     <template v-if="loading">
       <span class="sr-only" role="status">Carregando perguntas frequentes</span>
@@ -69,5 +52,21 @@ defineEmits(["retry"]);
         <p>{{ faq.answer }}</p>
       </details>
     </template>
+  </section>
+
+  <slot />
+
+  <section class="cta-band" data-float-hide>
+    <div class="container cta-inner">
+      <h2>Ainda em dúvida sobre o curso certo?</h2>
+      <a
+        class="button button-white"
+        data-analytics-kind="whatsapp"
+        data-analytics-label="WhatsApp · Faixa de atendimento"
+        :href="whatsappUrl('Olá! Gostaria de saber mais sobre os cursos da Especializa Condutor.')"
+      >
+        <WhatsAppIcon /> Perguntar no WhatsApp
+      </a>
+    </div>
   </section>
 </template>

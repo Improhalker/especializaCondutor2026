@@ -6,7 +6,6 @@ import BlogPostCard from "./BlogPostCard.vue";
 // Latest published articles. The section stays hidden while loading, when the
 // blog has no articles yet, or when the request fails.
 const props = defineProps({
-  eyebrow: { type: String, default: "BLOG" },
   title: { type: String, default: "Informação para quem vive a estrada." },
   description: { type: String, default: "" },
   limit: { type: Number, default: 3 },
@@ -35,7 +34,6 @@ onBeforeUnmount(() => {
     <div class="container">
       <div class="section-heading split" v-reveal>
         <div>
-          <p class="eyebrow">{{ eyebrow }}</p>
           <h2 :id="headingId">{{ title }}</h2>
           <p v-if="description" class="blog-highlights-description">{{ description }}</p>
         </div>
@@ -44,7 +42,7 @@ onBeforeUnmount(() => {
           to="/blog"
           data-analytics-kind="navigation"
           :data-analytics-label="`${source} · Ver todos os artigos`"
-          >Ver todos os artigos <span aria-hidden="true">→</span></RouterLink
+          >Ver todos os artigos <span class="link-arrow" aria-hidden="true">→</span></RouterLink
         >
       </div>
       <div class="blog-grid">
@@ -53,7 +51,7 @@ onBeforeUnmount(() => {
           :key="post.id"
           :post="post"
           heading-level="h3"
-          v-reveal="{ delay: (index % 3) * 90 }"
+          v-reveal="{ delay: (index % 3) * 60 }"
         />
       </div>
     </div>

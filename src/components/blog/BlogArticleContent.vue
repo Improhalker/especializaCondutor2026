@@ -3,6 +3,7 @@ import { nextTick, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import MediaImage from "../admin/media/MediaImage.vue";
 import { formatPostDate, readingLabel } from "../../services/blogFormat";
+import { backToListing } from "../../services/scrollMemory";
 
 // Shared by the public article and the admin preview, so both use the same reading style.
 const props = defineProps({
@@ -49,7 +50,7 @@ function followLink(event) {
 <template>
   <article class="blog-article">
     <header class="blog-article-header">
-      <RouterLink v-if="!preview" class="blog-crumb" to="/blog">← Todos os artigos</RouterLink>
+      <RouterLink v-if="!preview" class="blog-crumb" to="/blog" @click.capture="backToListing($event, router, '/blog')">← Todos os artigos</RouterLink>
       <p v-if="post.category" class="eyebrow">{{ post.category }}</p>
       <h1>{{ post.title || "Título do artigo" }}</h1>
       <p class="blog-card-meta">

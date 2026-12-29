@@ -4,30 +4,32 @@ import WhatsAppIcon from "./WhatsAppIcon.vue";
 
 const steps = [
   {
-    title: "Escolha sua especialização",
-    description: "Veja requisitos e compare Formação e Atualização.",
+    title: "Escolha o curso",
+    description: "Veja para quem é e compare Formação e Atualização.",
   },
   {
-    title: "Chame no WhatsApp",
-    description: "Nossa equipe orienta sobre condições e matrícula.",
+    title: "Converse com a equipe",
+    description:
+      "Pelo WhatsApp, confirmamos os requisitos e as condições de matrícula.",
     whatsapp: true,
   },
   {
-    title: "Receba seu acesso",
-    description: "Após a confirmação, você recebe tudo pelo WhatsApp.",
+    title: "Receba o acesso",
+    description: "Após a confirmação, seu login chega pelo WhatsApp.",
   },
 ];
 
+const ROUTE_DURATION_MS = 1200;
 const grid = ref(null);
 const route = ref("");
 const viewBox = ref("0 0 1 1");
-const routeVisible = ref(false);
-const activeSteps = ref(steps.map(() => false));
+const visible = ref(false);
+// Moment at which the line reaches each marker.
+const arrivals = ref(steps.map(() => 0));
 let resizeObserver;
 let gridObserver;
-let stepObserver;
+let motionQuery;
 let resizeFrame;
-const stepTimers = [];
 
 function measureRoute() {
   if (!grid.value) return;
@@ -42,7 +44,16 @@ function measureRoute() {
       rect.top - bounds.top + rect.height / 2,
     ];
   });
+  const distances = [0];
+  points.slice(1).forEach(([x, y], index) => {
+    const [previousX, previousY] = points[index];
+    distances.push(distances[index] + Math.hypot(x - previousX, y - previousY));
+  });
+  const total = distances.at(-1) || 1;
 
+  arrivals.value = distances.map((value) =>
+    Math.round((value / total) * ROUTE_DURATION_MS),
+  );
   viewBox.value = `0 0 ${bounds.width} ${bounds.height}`;
   route.value = points
     .map(([x, y], index) => `${index === 0 ? "M" : "L"} ${x} ${y}`)
@@ -52,6 +63,13 @@ function measureRoute() {
 function scheduleMeasure() {
   cancelAnimationFrame(resizeFrame);
   resizeFrame = requestAnimationFrame(measureRoute);
+}
+function show() {
+  visible.value = true;
+  gridObserver?.disconnect();
+}
+function onMotionChange(event) {
+  if (event.matches) show();
 }
 
 onMounted(async () => {
@@ -66,59 +84,37 @@ onMounted(async () => {
     window.addEventListener("resize", scheduleMeasure);
   }
 
-  if (
-    typeof IntersectionObserver === "undefined" ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    routeVisible.value = true;
-    activeSteps.value = steps.map(() => true);
+  motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  motionQuery.addEventListener("change", onMotionChange);
+  if (typeof IntersectionObserver === "undefined" || motionQuery.matches) {
+    show();
     return;
   }
-
-  const root = document.getElementById("public-scroll");
   gridObserver = new IntersectionObserver(
     ([entry]) => {
-      if (!entry?.isIntersecting) return;
-      routeVisible.value = true;
-      gridObserver.disconnect();
+      if (entry.isIntersecting) show();
     },
-    { root, threshold: 0.08 },
+    { root: document.getElementById("public-scroll"), threshold: 0.4 },
   );
   gridObserver.observe(grid.value);
-
-  stepObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const index = Number(entry.target.dataset.stepIndex);
-        const delay = window.innerWidth > 560 ? index * 180 : 0;
-        stepTimers.push(
-          window.setTimeout(() => {
-            activeSteps.value[index] = true;
-          }, delay),
-        );
-        stepObserver.unobserve(entry.target);
-      }
-    },
-    { root, rootMargin: "0px 0px -12% 0px", threshold: 0.35 },
-  );
-  grid.value.querySelectorAll(".process-step").forEach((step) => {
-    stepObserver.observe(step);
-  });
 });
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect();
   window.removeEventListener("resize", scheduleMeasure);
   gridObserver?.disconnect();
-  stepObserver?.disconnect();
+  motionQuery?.removeEventListener("change", onMotionChange);
   cancelAnimationFrame(resizeFrame);
-  stepTimers.forEach(clearTimeout);
 });
 </script>
 
 <template>
-  <div ref="grid" class="process-grid process-journey">
+  <div
+    ref="grid"
+    class="process-grid process-journey"
+    :class="{ 'is-visible': visible }"
+    :style="{ '--route-duration': `${ROUTE_DURATION_MS}ms` }"
+  >
     <svg
       v-if="route"
       class="process-route"
@@ -128,19 +124,13 @@ onBeforeUnmount(() => {
       focusable="false"
     >
       <path class="process-route-base" :d="route" />
-      <path
-        class="process-route-progress"
-        :class="{ 'is-visible': routeVisible }"
-        :d="route"
-        pathLength="1"
-      />
+      <path class="process-route-progress" :d="route" pathLength="1" />
     </svg>
     <article
       v-for="(step, index) in steps"
       :key="step.title"
       class="process-step"
-      :class="{ 'is-active': activeSteps[index] }"
-      :data-step-index="index"
+      :style="{ '--arrival': `${arrivals[index]}ms` }"
     >
       <span class="process-step-marker">{{ index + 1 }}</span>
       <h3 :class="{ 'process-whatsapp-title': step.whatsapp }">

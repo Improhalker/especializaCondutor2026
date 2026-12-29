@@ -52,6 +52,9 @@
   .hero-backdrop-scrim {
     background: linear-gradient(90deg, rgb(4 19 35 / .78), rgb(4 19 35 / .5));
   }
+  .public-site .is-mobile-crop .hero-backdrop img {
+    object-position: 78% center;
+  }
 }
 
 .hero-editor {

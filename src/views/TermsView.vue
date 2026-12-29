@@ -2,7 +2,7 @@
   <div class="legal-page">
     <header class="legal-hero">
       <div class="container">
-        <p class="eyebrow">INFORMAÇÃO CLARA</p>
+        <p class="eyebrow">Informação clara</p>
         <h1>Termos de Uso</h1>
         <p>Como funciona este site e o que esperar do nosso atendimento.</p>
         <small>Atualizados em 26 de setembro de 2026</small>

@@ -1,5 +1,10 @@
 const observers = new WeakMap();
 
+function release(element) {
+  observers.get(element)?.disconnect();
+  observers.delete(element);
+}
+
 export const reveal = {
   mounted(element, binding) {
     if (
@@ -9,29 +14,29 @@ export const reveal = {
       return;
     }
 
-    const delay = Math.min(240, Math.max(0, Number(binding.value?.delay) || 0));
+    // Content already on screen is never hidden to be animated afterwards.
+    const root = document.getElementById("public-scroll");
+    const limit = root?.getBoundingClientRect().bottom ?? window.innerHeight;
+    if (element.getBoundingClientRect().top < limit) return;
+
+    const delay = Math.min(120, Math.max(0, Number(binding.value?.delay) || 0));
     element.style.setProperty("--reveal-delay", `${delay}ms`);
     element.classList.add("motion-reveal");
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting) return;
+      ([entry]) => {
+        // Also covers elements skipped by a jump or a restored position.
+        const passed =
+          entry.rootBounds && entry.boundingClientRect.top < entry.rootBounds.top;
+        if (!entry.isIntersecting && !passed) return;
         element.classList.add("is-visible");
-        observer.disconnect();
-        observers.delete(element);
+        release(element);
       },
-      {
-        root: document.getElementById("public-scroll"),
-        rootMargin: "0px 0px -24px 0px",
-        threshold: 0.08,
-      },
+      { root, rootMargin: "0px 0px 40px 0px", threshold: 0 },
     );
 
     observers.set(element, observer);
     observer.observe(element);
   },
-  unmounted(element) {
-    observers.get(element)?.disconnect();
-    observers.delete(element);
-  },
+  unmounted: release,
 };

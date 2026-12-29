@@ -42,8 +42,11 @@ export async function getCourses() {
 export async function getCourse(slug) {
   return (await request(`/courses/${encodeURIComponent(slug)}`)).data;
 }
-export const getBlogPosts = (page = 1, perPage = 9) =>
-  request(`/blog/posts?page=${encodeURIComponent(page)}&per_page=${perPage}`);
+export const getBlogPosts = (page = 1, perPage = 9, category = "") => {
+  const query = new URLSearchParams({ page, per_page: perPage });
+  if (category) query.set("category", category);
+  return request(`/blog/posts?${query}`);
+};
 export const getBlogPost = (slug) =>
   request(`/blog/posts/${encodeURIComponent(slug)}`);
 export const getBlogComments = (slug, page = 1) =>

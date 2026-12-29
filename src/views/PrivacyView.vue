@@ -2,7 +2,7 @@
   <div class="legal-page">
     <header class="legal-hero">
       <div class="container">
-        <p class="eyebrow">TRANSPARÊNCIA</p>
+        <p class="eyebrow">Transparência</p>
         <h1>Política de Privacidade</h1>
         <p>O essencial sobre os dados usados na navegação e no atendimento.</p>
         <small>Atualizada em 1º de outubro de 2026</small>

@@ -36,7 +36,7 @@ const officialSources = [
           />
         </div>
         <p class="footer-title regulatory-eyebrow">
-          CONFIANÇA E CONFORMIDADE
+          Confiança e conformidade
         </p>
         <h2 id="regulatory-title">
           Especialização alinhada às normas atuais de trânsito.

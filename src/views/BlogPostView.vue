@@ -89,7 +89,7 @@ function openWhatsApp() {
 
         <aside v-if="cta" class="blog-course-cta" aria-labelledby="blog-course-cta-title">
           <div>
-            <p class="eyebrow light">CURSO RELACIONADO</p>
+            <p class="eyebrow light">Curso relacionado</p>
             <h2 id="blog-course-cta-title">{{ course.name }}</h2>
             <p v-if="course.summary">{{ course.summary }}</p>
           </div>
@@ -179,7 +179,6 @@ function openWhatsApp() {
     >
       <div class="section-heading split">
         <div>
-          <p class="eyebrow">CURSOS</p>
           <h2 id="blog-courses-title">Conheça outras especializações</h2>
         </div>
         <RouterLink class="text-link" to="/cursos">Ver todos <span aria-hidden="true">→</span></RouterLink>
@@ -191,7 +190,6 @@ function openWhatsApp() {
     <section v-else class="cta-band">
       <div class="container cta-inner">
         <div>
-          <p class="eyebrow light">CATÁLOGO</p>
           <h2>Encontre o curso para o<br />seu próximo passo.</h2>
         </div>
         <RouterLink class="button button-white" to="/cursos" data-analytics-kind="navigation" data-analytics-label="Blog · Catálogo de cursos"

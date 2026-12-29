@@ -1,6 +1,15 @@
 <script setup>
+import { computed } from "vue";
 import MediaImage from "./admin/media/MediaImage.vue";
-defineProps({ course: { type: Object, required: true } });
+import { shortWorkload, sortModalities } from "../services/modalities";
+
+const props = defineProps({ course: { type: Object, required: true } });
+const modalities = computed(() =>
+  sortModalities(props.course.modality_summary).map((item) => ({
+    name: item.name,
+    workload: shortWorkload(item.workload),
+  })),
+);
 </script>
 <template>
   <article class="course-card">
@@ -12,20 +21,25 @@ defineProps({ course: { type: Object, required: true } });
         :height="course.cover.height"
       />
     </div>
-    <div v-else class="course-art" :class="`art-${course.slug}`">
+    <div v-else class="course-art" :class="`art-${course.slug}`" aria-hidden="true">
       <span>{{ course.short_name || course.name }}</span>
       <div class="road"></div>
     </div>
     <div class="course-card-body">
-      <p class="eyebrow">
-        {{ course.category?.name || "Curso especializado" }}
-      </p>
       <h3>{{ course.name }}</h3>
-      <p>{{ course.summary }}</p>
+      <p v-if="course.summary">{{ course.summary }}</p>
+      <ul v-if="modalities.length" class="course-card-modalities" aria-label="Modalidades">
+        <li v-for="item in modalities" :key="item.name">
+          <strong>{{ item.name }}</strong
+          ><template v-if="item.workload"> · {{ item.workload }}</template>
+        </li>
+      </ul>
       <RouterLink
         class="text-link"
         :to="`/cursos/${encodeURIComponent(course.slug)}`"
-        >Conhecer o curso <span>→</span></RouterLink
+        data-analytics-label="Conhecer o curso →"
+        >Conhecer o curso<span class="sr-only">: {{ course.name }}</span>
+        <span class="link-arrow" aria-hidden="true">→</span></RouterLink
       >
     </div>
   </article>

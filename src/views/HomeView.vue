@@ -1,10 +1,12 @@
 <script setup>
-import { onMounted, onBeforeUnmount, nextTick, ref } from "vue";
+import { computed, onMounted, onBeforeUnmount, nextTick, ref } from "vue";
 import { getHome, whatsappUrl } from "../services/api";
+import { courseLabel } from "../services/modalities";
 import CourseCard from "../components/CourseCard.vue";
 import CourseSupportSections from "../components/CourseSupportSections.vue";
 import BlogHighlights from "../components/blog/BlogHighlights.vue";
 import HeroSection from "../components/HeroSection.vue";
+import ModalityGuide from "../components/ModalityGuide.vue";
 import WhatsAppIcon from "../components/WhatsAppIcon.vue";
 import PublicErrorState from "../components/PublicErrorState.vue";
 import SkeletonBase from "../components/loading/SkeletonBase.vue";
@@ -37,6 +39,16 @@ async function load() {
   }
 }
 onMounted(load);
+
+// The most searched courses come first; the order from the panel fills the rest.
+const heroPriority = [/mopp|perigosos/i, /escolar/i, /coletivo|passageiros/i];
+const heroCourses = computed(() => {
+  const courses = data.value?.featured_courses || [];
+  const preferred = heroPriority
+    .map((pattern) => courses.find((course) => pattern.test(course.slug)))
+    .filter(Boolean);
+  return [...new Set([...preferred, ...courses])].slice(0, 3);
+});
 function talkAbout(course = "") {
   const suffix = course
     ? ` o curso ${course}`
@@ -47,18 +59,17 @@ function talkAbout(course = "") {
 }
 </script>
 <template>
-  <HeroSection class="hero motion-hero" :appearance="data?.hero">
+  <HeroSection class="hero motion-hero" :appearance="data?.hero" data-float-hide>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow light">CURSOS PARA MOTORISTAS</p>
+        <p class="eyebrow light">Cursos para motoristas</p>
         <h1>
-          Especialize sua rota.<br /><strong
-            >Conduza novas oportunidades.</strong
-          >
+          Especialize sua rota.
+          <strong>Conduza novas oportunidades.</strong>
         </h1>
         <p class="hero-description">
-          Encontre a capacitação ideal para sua atuação profissional. Estude
-          online e conte com atendimento direto para tirar suas dúvidas.
+          Estude online e conte com nossa equipe para escolher o curso e fazer a
+          matrícula.
         </p>
         <div class="hero-actions">
           <RouterLink class="button button-white" to="/cursos"
@@ -73,20 +84,37 @@ function talkAbout(course = "") {
             <WhatsAppIcon /> Falar com um consultor
           </button>
         </div>
-        <div class="hero-pills">
-          <span>100% online</span
-          ><span class="hero-whatsapp-pill"
-            ><WhatsAppIcon :size="18" /> Atendimento pelo WhatsApp</span
-          >
-        </div>
+        <nav
+          v-if="!error"
+          class="hero-courses"
+          aria-label="Cursos mais procurados"
+          :aria-busy="!data"
+        >
+          <template v-if="data">
+            <RouterLink
+              v-for="course in heroCourses"
+              :key="course.id"
+              :to="`/cursos/${encodeURIComponent(course.slug)}`"
+              data-analytics-kind="navigation"
+              :data-analytics-label="`Hero da Home · ${courseLabel(course)}`"
+              >{{ courseLabel(course) }}</RouterLink
+            >
+          </template>
+        </nav>
       </div>
     </div>
   </HeroSection>
+  <section class="trust-strip" aria-label="Sobre os cursos">
+    <ul class="container trust-items">
+      <li>Conteúdo online</li>
+      <li>Parceria comercial com a IBAC Brasil</li>
+      <li>Orientação até a matrícula</li>
+    </ul>
+  </section>
   <template v-if="!data && !error">
     <section class="section container">
       <div class="section-heading split" aria-hidden="true">
         <div>
-          <SkeletonBase variant="text" width="150px" height="12px" style="margin-bottom: 15px" />
           <SkeletonBase variant="text" width="70%" height="34px" />
         </div>
       </div>
@@ -105,21 +133,12 @@ function talkAbout(course = "") {
     <PublicErrorState @retry="load" />
   </div>
   <div v-else-if="data" class="content-fade-in">
-    <section class="trust-strip">
-      <div class="container trust-items">
-        <span>Parceria comercial IBAC Brasil</span><span>•</span
-        ><span>Cursos regulamentados</span><span>•</span
-        ><span>Orientação em cada etapa</span>
-      </div>
-    </section>
-    <section class="section container">
+    <section class="section container home-courses">
       <div class="section-heading split">
-        <div>
-          <p class="eyebrow">CURSOS EM DESTAQUE</p>
-          <h2>Escolha a especialização<br />que acompanha a sua jornada.</h2>
-        </div>
+        <h2>Qual curso você procura?</h2>
         <RouterLink class="text-link all-courses" to="/cursos"
-          >Ver todos <span>→</span></RouterLink
+          >Ver todos os cursos
+          <span class="link-arrow" aria-hidden="true">→</span></RouterLink
         >
       </div>
       <div class="course-grid">
@@ -127,19 +146,16 @@ function talkAbout(course = "") {
           v-for="(course, index) in data.featured_courses"
           :key="course.id"
           :course="course"
-          v-reveal="{ delay: (index % 3) * 90 }"
+          v-reveal="{ delay: (index % 3) * 60 }"
         />
       </div>
+      <ModalityGuide />
     </section>
     <CourseSupportSections
       :testimonials="data.testimonials"
       :faqs="data.faqs"
-    />
-    <BlogHighlights
-      eyebrow="DO BLOG"
-      title="Conteúdo para quem vive a estrada."
-      description="Orientações sobre cursos, requisitos e o dia a dia do motorista profissional."
-      source="Home"
-    />
+    >
+      <BlogHighlights title="Do blog" source="Home" />
+    </CourseSupportSections>
   </div>
 </template>

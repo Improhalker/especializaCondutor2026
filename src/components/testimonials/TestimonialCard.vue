@@ -14,6 +14,22 @@ const props = defineProps({
 const expanded = ref(false);
 const avatarFailed = ref(false);
 const isLong = computed(() => props.content.length > 220);
+// Emphasizes one short passage about schedule, platform or support. The text and
+// its order are kept exactly as written.
+const topics =
+  /hor[áa]rio|conciliar|plataforma|online|atendid|atendente|atendimento|paci[êe]ncia/i;
+const passages = computed(() => {
+  const parts = props.content.split(/([.,;!?]+\s*|\s+e\s+)/);
+  const index = props.isFallback
+    ? -1
+    : parts.findIndex((part) => topics.test(part) && part.trim().length <= 70);
+  if (index < 0) return [{ text: props.content }];
+  return [
+    { text: parts.slice(0, index).join("") },
+    { text: parts[index], highlighted: true },
+    { text: parts.slice(index + 1).join("") },
+  ];
+});
 const initials = computed(() =>
   props.name
     .split(/\s+/)
@@ -42,7 +58,10 @@ const initials = computed(() =>
       />
     </div>
     <p class="testimonial-content" :class="{ clamped: isLong && !expanded }">
-      {{ content }}
+      <template v-for="(passage, index) in passages" :key="index"
+        ><strong v-if="passage.highlighted">{{ passage.text }}</strong
+        ><template v-else>{{ passage.text }}</template></template
+      >
     </p>
     <button
       v-if="isLong"

@@ -41,120 +41,117 @@
   box-shadow: 0 0 0 5px #fff;
 }
 
-.public-site .process-step.is-active .process-step-marker {
+.public-site .process-journey.is-visible .process-step-marker {
   background: #136ab7;
   color: #fff;
 }
 
-.public-site .process-step.is-active h3 {
-  color: #136ab7;
+.public-site :is(.course-card, .blog-card) {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.public-site :is(.course-card, .blog-card):hover {
+  border-color: #b9cfdf;
+  box-shadow: none;
+  transform: none;
+}
+
+.public-site :is(.course-card, .blog-card):active {
+  background: #f4f9fd;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .public-site :is(.course-card, .blog-card):hover {
+      box-shadow: 0 10px 24px #0e345912;
+      transform: translateY(-3px);
+    }
+  }
+
   @keyframes public-hero-enter {
     from {
       opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+      transform: translateY(10px);
     }
   }
 
   .public-site .motion-hero.hero .hero-copy > *,
   .public-site .motion-hero.page-hero > .container > *,
   .public-site .motion-hero.course-hero .course-hero-grid > div:first-child > * {
-    animation: public-hero-enter 520ms cubic-bezier(.2, .7, .2, 1) both;
+    animation: public-hero-enter 360ms cubic-bezier(.2, .7, .2, 1) backwards;
   }
 
   .public-site .motion-hero.hero .hero-copy > :nth-child(2),
   .public-site .motion-hero.page-hero > .container > :nth-child(2),
   .public-site .motion-hero.course-hero .course-hero-grid > div:first-child > :nth-child(2) {
-    animation-delay: 80ms;
+    animation-delay: 60ms;
   }
 
-  .public-site .motion-hero.hero .hero-copy > :nth-child(3),
-  .public-site .motion-hero.page-hero > .container > :nth-child(3),
-  .public-site .motion-hero.course-hero .course-hero-grid > div:first-child > :nth-child(3) {
-    animation-delay: 160ms;
-  }
-
-  .public-site .motion-hero.hero .hero-copy > :nth-child(n + 4),
-  .public-site .motion-hero.course-hero .course-hero-grid > div:first-child > :nth-child(n + 4) {
-    animation-delay: 240ms;
+  .public-site .motion-hero.hero .hero-copy > :nth-child(n + 3),
+  .public-site .motion-hero.course-hero .course-hero-grid > div:first-child > :nth-child(n + 3) {
+    animation-delay: 120ms;
   }
 
   .public-site .motion-reveal {
     opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 460ms ease var(--reveal-delay, 0ms),
-      transform 460ms cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms);
+    transform: translateY(12px);
   }
 
   .public-site .motion-reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    animation: public-reveal 360ms cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms) backwards;
   }
 
-  .public-site .motion-reveal.course-card.is-visible:hover {
-    transform: translateY(-5px);
-  }
-
-  @keyframes process-route-fill {
-    0% {
-      stroke-dashoffset: 1;
-    }
-    100% {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes process-marker-pulse {
-    0%,
-    100% {
-      box-shadow: 0 0 0 5px #fff, 0 0 0 5px rgba(19, 106, 183, 0);
-    }
-    50% {
-      box-shadow: 0 0 0 5px #fff, 0 0 0 12px rgba(19, 106, 183, 0.28);
+  @keyframes public-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
     }
   }
 
   .public-site .process-route-progress {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
+    opacity: 0;
   }
 
-  .public-site .process-route-progress.is-visible {
-    animation: process-route-fill 3.6s ease-in-out infinite alternate;
+  .public-site .process-journey.is-visible .process-route-progress {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: stroke-dashoffset var(--route-duration) linear;
   }
 
-  .public-site .process-step-marker,
-  .public-site .process-step h3 {
-    transition: background-color 320ms ease, color 320ms ease;
+  .public-site .process-journey.is-visible .process-step-marker {
+    transition:
+      background-color 200ms ease var(--arrival),
+      color 200ms ease var(--arrival);
   }
 
-  .public-site .process-step.is-active .process-step-marker {
-    animation: process-marker-pulse 3.6s ease-in-out infinite;
+  .public-site .faq details[open] > p,
+  .public-site .modality-detail {
+    animation: content-fade-in 180ms ease;
   }
 
-  .public-site .process-step:nth-of-type(2).is-active .process-step-marker {
-    animation-delay: 0.9s;
+  .public-site .faq summary span {
+    transition: transform 180ms ease;
   }
 
-  .public-site .process-step:nth-of-type(3).is-active .process-step-marker {
-    animation-delay: 1.8s;
+  .public-site .whatsapp-float {
+    animation: public-hero-enter 300ms ease 600ms backwards;
   }
 }
 
 @media (max-width: 560px) {
   .public-site .process-journey {
-    gap: 34px;
+    gap: 24px;
   }
 
   .public-site .process-journey > .process-step {
-    min-height: 100px;
+    min-height: 72px;
     padding: 0 0 0 62px;
   }
 
@@ -163,9 +160,5 @@
     top: 0;
     left: 0;
     margin: 0;
-  }
-
-  .public-site .motion-reveal {
-    transition-delay: 0ms;
   }
 }

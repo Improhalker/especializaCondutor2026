@@ -20,7 +20,7 @@ function talkToTeam() {
     <section class="about-hero motion-hero">
       <div class="container about-hero-grid">
         <div class="about-hero-copy">
-          <p class="eyebrow light">QUEM SOMOS</p>
+          <p class="eyebrow light">Quem somos</p>
           <h1>Mais preparo para quem faz o Brasil seguir em frente.</h1>
           <p>
             A Especializa Condutor aproxima motoristas de cursos especializados,
@@ -51,7 +51,7 @@ function talkToTeam() {
       <div class="container">
         <div class="about-impact-heading" v-reveal>
           <div>
-            <p class="eyebrow">NOSSA JORNADA</p>
+            <p class="eyebrow">Nossa jornada</p>
             <h2 id="about-impact-title">Resultados construídos uma conversa de cada vez.</h2>
           </div>
           <p>
@@ -83,7 +83,7 @@ function talkToTeam() {
     <section class="section about-story">
       <div class="container about-story-grid">
         <div v-reveal>
-          <p class="eyebrow">POR QUE EXISTIMOS</p>
+          <p class="eyebrow">Por que existimos</p>
           <h2>Especialização profissional precisa começar com clareza.</h2>
           <p>
             Escolher um curso para atuar no trânsito envolve requisitos, prazos e
@@ -98,7 +98,7 @@ function talkToTeam() {
         </div>
 
         <aside class="about-principles" v-reveal="{ delay: 120 }">
-          <p class="eyebrow light">NOSSO COMPROMISSO</p>
+          <p class="eyebrow light">Nosso compromisso</p>
           <h3>Você sabe o próximo passo antes de tomar uma decisão.</h3>
           <ul>
             <li><BadgeCheck :size="20" /> Informações objetivas sobre cada curso</li>
@@ -112,7 +112,7 @@ function talkToTeam() {
     <section class="about-values">
       <div class="container">
         <div class="section-heading" v-reveal>
-          <p class="eyebrow">NOSSO JEITO DE FAZER</p>
+          <p class="eyebrow">Nosso jeito de fazer</p>
           <h2>Próximos de quem quer avançar.</h2>
         </div>
         <div class="about-values-grid">
@@ -147,7 +147,7 @@ function talkToTeam() {
     <section class="about-cta">
       <div class="container about-cta-inner">
         <div>
-          <p class="eyebrow light">SUA PRÓXIMA ETAPA</p>
+          <p class="eyebrow light">Sua próxima etapa</p>
           <h2>Encontre a especialização certa para a sua trajetória.</h2>
           <p>Conheça as opções disponíveis ou fale com nossa equipe.</p>
         </div>
@@ -162,14 +162,12 @@ function talkToTeam() {
 
     <section class="section container process about-process" aria-labelledby="about-process-title">
       <div class="section-heading" v-reveal>
-        <p class="eyebrow">COMO FUNCIONA</p>
-        <h2 id="about-process-title">Da escolha do curso ao seu próximo passo.</h2>
+        <h2 id="about-process-title">Como funciona</h2>
       </div>
       <ProcessJourney />
     </section>
 
     <BlogHighlights
-      eyebrow="DO BLOG"
       title="Leituras para planejar sua especialização."
       source="Quem somos"
     />

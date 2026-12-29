@@ -6,7 +6,7 @@ onMounted(() => setPageSeo("not-found"));
 
 <template>
   <section class="not-found container" aria-labelledby="not-found-title">
-    <p class="eyebrow">PÁGINA NÃO ENCONTRADA</p>
+    <p class="eyebrow">Página não encontrada</p>
     <span class="not-found-code" aria-hidden="true">404</span>
     <h1 id="not-found-title">Este caminho não está disponível.</h1>
     <p>

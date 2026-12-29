@@ -33,15 +33,10 @@ const items = computed(() =>
 </script>
 
 <template>
-  <section id="depoimentos" class="section testimonials">
+  <section id="depoimentos" class="section testimonials" data-float-hide>
     <div class="container">
       <div class="section-heading" v-reveal>
-        <p class="eyebrow">DEPOIMENTOS</p>
-        <h2>Quem busca especialização conta com a gente</h2>
-        <p class="testimonials-subtitle">
-          Histórias reais de quem já concluiu a formação e seguiu em frente
-          com mais preparo para a estrada.
-        </p>
+        <h2>Quem já estudou conta como foi</h2>
       </div>
       <TestimonialCarousel :items="items" />
     </div>

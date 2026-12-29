@@ -24,6 +24,11 @@ const position = computed(() =>
     ? props.appearance.position
     : "center",
 );
+// Without an image made for phones, the wide photo is cropped by CSS.
+const hasMobileImage = computed(() => {
+  const mobile = props.appearance?.mobile_media;
+  return Boolean(mobile?.url && mobile.url !== props.appearance?.media?.url);
+});
 const opacity = computed(() =>
   Math.min(100, Math.max(0, Number(props.appearance?.overlay_opacity ?? 75))),
 );
@@ -38,7 +43,10 @@ const displayedMedia = computed(() =>
   <section
     class="hero-section"
     :class="[
-      { 'has-hero-image': hasImage },
+      {
+        'has-hero-image': hasImage,
+        'is-mobile-crop': hasImage && !hasMobileImage && position === 'center',
+      },
       `hero-preset-${preset}`,
     ]"
     :style="{

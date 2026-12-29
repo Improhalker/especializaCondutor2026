@@ -1,20 +1,61 @@
 <script setup>
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { RouterLink, RouterView, useRoute } from "vue-router";
 import { Instagram } from "lucide-vue-next";
 import RegulatoryTrust from "./components/RegulatoryTrust.vue";
+import WhatsAppFloat from "./components/WhatsAppFloat.vue";
 import WhatsAppIcon from "./components/WhatsAppIcon.vue";
 import { whatsappUrl, trackWhatsAppClick } from "./services/api";
+import { restoreScroll } from "./services/scrollMemory";
 const route = useRoute();
 const menuOpen = ref(false);
 const menuButton = ref(null);
-const isHome = computed(() => route.name === "home");
+const header = ref(null);
 const isAdmin = computed(
   () => route.path === "/admin" || route.path.startsWith("/admin/"),
 );
-function closeMenu() {
+const navigation = [
+  { label: "Início", to: "/", section: ["home"] },
+  { label: "Cursos", to: "/cursos", section: ["courses", "course"] },
+  { label: "Blog", to: "/blog", section: ["blog", "blog-post"] },
+  { label: "Quem somos", to: "/quem-somos", section: ["about"] },
+];
+const howItWorks = { path: "/", hash: "#como-funciona" };
+const isCurrent = (item) => item.section.includes(route.name);
+const ariaCurrent = (item) =>
+  route.path === item.to ? "page" : isCurrent(item) ? "true" : undefined;
+
+function closeMenu({ returnFocus = false } = {}) {
   menuOpen.value = false;
-  menuButton.value?.focus();
+  if (returnFocus) menuButton.value?.focus();
+}
+function onMenuKeydown(event) {
+  if (event.key === "Escape") closeMenu({ returnFocus: true });
+}
+function onOutsidePointer(event) {
+  if (!header.value?.contains(event.target)) closeMenu();
+}
+function toggleMenuListeners(active) {
+  const method = active ? "addEventListener" : "removeEventListener";
+  document[method]("keydown", onMenuKeydown);
+  document[method]("pointerdown", onOutsidePointer);
+}
+watch(menuOpen, toggleMenuListeners);
+onBeforeUnmount(() => toggleMenuListeners(false));
+
+function scrollToHash(hash) {
+  document.getElementById(hash.slice(1))?.scrollIntoView();
+}
+// The router ignores a repeated link, so the visitor would stay where they are.
+function followHowItWorks() {
+  closeMenu();
+  if (route.path === "/" && route.hash === howItWorks.hash)
+    scrollToHash(howItWorks.hash);
+}
+function skipToContent() {
+  const content = document.getElementById("conteudo-principal");
+  content?.focus({ preventScroll: true });
+  content?.scrollIntoView();
 }
 function openWhatsApp() {
   trackWhatsAppClick({});
@@ -25,14 +66,22 @@ function openWhatsApp() {
   );
 }
 watch(
-  () => route.fullPath,
-  async () => {
-    menuOpen.value = false;
+  () => [route.fullPath, route.path],
+  async ([, path], [, previousPath]) => {
+    closeMenu();
     await nextTick();
-    const scroll = document.getElementById("public-scroll");
-    if (route.hash)
-      document.getElementById(route.hash.slice(1))?.scrollIntoView();
-    else scroll?.scrollTo({ top: 0, behavior: "instant" });
+    const pathChanged = path !== previousPath;
+    if (pathChanged)
+      document
+        .getElementById("conteudo-principal")
+        ?.focus({ preventScroll: true });
+    if (restoreScroll()) return;
+    if (route.hash) scrollToHash(route.hash);
+    // Filters and pagination change only the query; each view keeps its place.
+    else if (pathChanged)
+      document
+        .getElementById("public-scroll")
+        ?.scrollTo({ top: 0, behavior: "instant" });
   },
 );
 </script>
@@ -40,9 +89,9 @@ watch(
 <template>
   <RouterView v-if="isAdmin || route.meta.standalone" />
   <div v-else class="public-site">
-    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo-principal" @click.prevent="skipToContent">Pular para o conteúdo</a>
     <div id="public-scroll" class="public-scroll">
-      <header class="site-header">
+      <header ref="header" class="site-header">
         <div class="container header-inner">
           <RouterLink
             class="brand"
@@ -64,7 +113,6 @@ watch(
             aria-controls="public-navigation"
             :aria-label="menuOpen ? 'Fechar menu' : 'Abrir menu'"
             @click="menuOpen = !menuOpen"
-            @keydown.esc="closeMenu"
           >
             <span></span><span></span><span></span>
           </button>
@@ -73,16 +121,22 @@ watch(
             class="main-nav"
             :class="{ open: menuOpen }"
             aria-label="Principal"
-            @keydown.esc="closeMenu"
           >
-            <RouterLink to="/">Início</RouterLink
-            ><RouterLink to="/cursos">Cursos</RouterLink
-            ><RouterLink to="/blog">Blog</RouterLink
-            ><RouterLink to="/quem-somos">Quem somos</RouterLink>
-            <a v-if="isHome" href="#como-funciona" @click="menuOpen = false"
-              >Como funciona</a
+            <RouterLink
+              v-for="item in navigation"
+              :key="item.to"
+              :to="item.to"
+              :class="{ 'is-current': isCurrent(item) }"
+              :aria-current="ariaCurrent(item)"
+              @click="closeMenu()"
+              >{{ item.label }}</RouterLink
             >
-            <RouterLink v-else to="/#como-funciona">Como funciona</RouterLink>
+            <RouterLink
+              :to="howItWorks"
+              :aria-current="undefined"
+              @click="followHowItWorks"
+              >Como funciona</RouterLink
+            >
             <button
               class="button button-small"
               type="button"
@@ -96,7 +150,7 @@ watch(
         </div>
       </header>
       <main id="conteudo-principal" tabindex="-1"><RouterView /></main>
-      <footer class="site-footer">
+      <footer class="site-footer" data-float-hide>
         <RegulatoryTrust />
         <div class="container footer-grid">
           <div>
@@ -157,15 +211,6 @@ watch(
         </div>
       </footer>
     </div>
-    <button
-      class="whatsapp-float"
-      data-analytics-kind="whatsapp"
-      data-analytics-label="WhatsApp · Botão flutuante"
-      type="button"
-      aria-label="Tire suas dúvidas pelo WhatsApp"
-      @click="openWhatsApp"
-    >
-      <WhatsAppIcon :size="56" />
-    </button>
+    <WhatsAppFloat @click="openWhatsApp" />
   </div>
 </template>
